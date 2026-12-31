@@ -127,7 +127,7 @@ gameRouter.post("/checkin", async (req: AuthedRequest, res) => {
 
 gameRouter.post("/tasks/:task/verify", async (req: AuthedRequest, res) => {
   const row = await ensureUser(req);
-  const task = req.params.task;
+  const task = String(req.params.task);
   const colMap: Record<string, string> = {
     telegram: "task_telegram",
     x: "task_x",

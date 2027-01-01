@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./lib/api";
-import { QuizPlayer } from "./apps/web/src/QuizPlayer";
+import { QuizPlayer } from "./components/QuizPlayer";
 import type { UserProfile, LeaderboardEntry, RecentRound, Category } from "./types";
 
 type Tab = "play" | "leaderboard" | "rewards" | "profile";

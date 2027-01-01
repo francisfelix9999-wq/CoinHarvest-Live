@@ -15,7 +15,7 @@ function getTelegramInitData(): string {
   return tg?.initData || "";
 }
 
-export async function apiRequest<T>(
+export async function api<T>(
   path: string,
   init: RequestInit = {}
 ): Promise<T> {
@@ -43,12 +43,3 @@ export async function apiRequest<T>(
 
   return res.json() as Promise<T>;
 }
-
-export const api = {
-  get: <T>(path: string) => apiRequest<T>(path, { method: "GET" }),
-  post: <T>(path: string, body?: unknown) =>
-    apiRequest<T>(path, {
-      method: "POST",
-      body: body === undefined ? undefined : JSON.stringify(body),
-    }),
-};
